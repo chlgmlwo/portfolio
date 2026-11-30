@@ -423,3 +423,18 @@ header.site .wrap:has(.tray)::after { display: none; }
 .icon.app i::before { left: -6px; top: auto; bottom: -6px; width: 16px; height: 16px; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
 .icon.app i::after { content: "↗"; position: absolute; left: -6px; bottom: -6px; width: 16px; font: 700 11px/16px var(--sans); color: var(--accent); text-align: center; text-shadow: none; }
 .sm-ico.play { width: 30px; height: 30px; border-radius: 7px; background: url("../assets/belief-title.jpg") center / cover, #3a2f22; }
+
+/* 사진 보기 창 (배너 아래 스크린샷 확대) */
+.rail a.zoom { cursor: zoom-in; }
+.photoview { padding: 0; border: 0; border-radius: 8px; width: min(1100px, 94vw); max-height: 92vh; background: var(--mica-solid); box-shadow: var(--shadow); overflow: hidden; }
+.photoview::backdrop { background: rgba(0, 0, 0, .55); }
+.pv-bar { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; font-size: 12.5px; }
+.pv-bar .pv-n { color: var(--mute); }
+.pv-x { margin-left: auto; width: 40px; height: 30px; border: 0; border-radius: 4px; background: transparent; font-size: 14px; cursor: pointer; }
+.pv-x:hover { background: var(--close); color: #fff; }
+.pv-stage { position: relative; display: grid; place-items: center; background: #111; }
+.pv-stage img { max-width: 100%; max-height: calc(92vh - 110px); object-fit: contain; }
+.pv-prev, .pv-next { position: absolute; top: 50%; translate: 0 -50%; width: 40px; height: 56px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .85); font-size: 26px; line-height: 1; cursor: pointer; }
+.pv-prev { left: 10px; } .pv-next { right: 10px; }
+.pv-prev:hover, .pv-next:hover { background: #fff; }
+.pv-cap { margin: 0; padding: 10px 16px 12px; font-size: 13.5px; color: var(--ink); }

@@ -38,3 +38,33 @@
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
   mark();
 })();
+
+// 배너 아래 스크린샷: 누르면 사진 보기 창으로 크게 (좌우로 넘기기, Esc로 닫기)
+(() => {
+  const links = [...document.querySelectorAll(".rail a.zoom")];
+  if (!links.length) return;
+  const dlg = document.createElement("dialog");
+  dlg.className = "photoview";
+  dlg.setAttribute("aria-label", "사진 보기");
+  dlg.innerHTML = `<div class="pv-bar"><span>사진</span><span class="pv-n"></span><button type="button" class="pv-x" aria-label="닫기">✕</button></div>
+    <div class="pv-stage"><button type="button" class="pv-prev" aria-label="이전 사진">‹</button><img alt=""><button type="button" class="pv-next" aria-label="다음 사진">›</button></div>
+    <p class="pv-cap"></p>`;
+  document.body.appendChild(dlg);
+  const img = dlg.querySelector("img"), cap = dlg.querySelector(".pv-cap"), num = dlg.querySelector(".pv-n");
+  let i = 0;
+  const show = (k) => {
+    i = (k + links.length) % links.length;
+    const t = links[i].querySelector("img");
+    img.src = links[i].href; img.alt = t.alt; cap.textContent = t.alt; num.textContent = `${i + 1} / ${links.length}`;
+  };
+  links.forEach((a, k) => a.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); show(k);
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  }));
+  dlg.querySelector(".pv-prev").addEventListener("click", () => show(i - 1));
+  dlg.querySelector(".pv-next").addEventListener("click", () => show(i + 1));
+  dlg.querySelector(".pv-x").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
+})();
