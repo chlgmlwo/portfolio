@@ -55,7 +55,7 @@
   const show = (k) => {
     i = (k + links.length) % links.length;
     const t = links[i].querySelector("img");
-    img.src = links[i].href; img.alt = t.alt; cap.textContent = t.alt; num.textContent = `${i + 1} / ${links.length}`;
+    img.src = links[i].href; img.alt = t.alt; cap.textContent = links[i].dataset.cap || t.alt; num.textContent = `${i + 1} / ${links.length}`;
   };
   links.forEach((a, k) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
