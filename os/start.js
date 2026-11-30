@@ -63,7 +63,7 @@
     <div class="sm-head"><b>고정됨</b><a href="${at("index.html#projects")}">모든 프로젝트 ›</a></div>
     <div class="sm-pins">${projects.map(([h, n, img]) => `<a href="${at(h)}"><img src="${at("../assets/" + img)}" alt=""><span>${n}</span></a>`).join("")}</div>
     <div class="sm-head"><b>추천</b></div>
-    <div class="sm-recs">${recs.map(([h, n, d, k]) => `<a href="${at(h)}"${k === "pdf" ? ' target="_blank" rel="noopener"' : ""}><i class="sm-ico ${k}" aria-hidden="true"></i><span><b>${n}</b><small>${d}</small></span></a>`).join("")}</div>
+    <div class="sm-recs">${recs.map(([h, n, d, k]) => `<a href="${at(h)}"${k === "pdf" || k === "play" ? ' target="_blank" rel="noopener"' : ""}><i class="sm-ico ${k}" aria-hidden="true"></i><span><b>${n}</b><small>${d}</small></span></a>`).join("")}</div>
     <div class="sm-foot"><span class="sm-user"><i aria-hidden="true">최</i><span><b>최희재</b><small>게임 기획자</small></span></span><span class="sm-actions"><button type="button" class="sm-wall">배경 바꾸기</button><a href="${at("index.html")}">바탕화면</a></span></div>`;
   document.body.appendChild(menu);
   brand.setAttribute("aria-expanded", "false");

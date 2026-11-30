@@ -417,3 +417,9 @@ header.site .wrap:has(.tray)::after { display: none; }
 .aiuse .duty h3 b { color: #b7791f; }
 #ai .intro .ailink { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
 #ai .intro .ailink:hover { text-decoration: underline; }
+
+/* BELIEF 플레이: 게임 앱 바로가기 아이콘 (새 탭) */
+.icon.app i { width: 44px; height: 44px; border-radius: 10px; background: url("../assets/belief-title.jpg") center / cover, #3a2f22; box-shadow: 0 2px 5px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.icon.app i::before { left: -6px; top: auto; bottom: -6px; width: 16px; height: 16px; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+.icon.app i::after { content: "↗"; position: absolute; left: -6px; bottom: -6px; width: 16px; font: 700 11px/16px var(--sans); color: var(--accent); text-align: center; text-shadow: none; }
+.sm-ico.play { width: 30px; height: 30px; border-radius: 7px; background: url("../assets/belief-title.jpg") center / cover, #3a2f22; }
