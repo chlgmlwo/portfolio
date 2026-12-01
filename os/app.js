@@ -35,7 +35,11 @@
 
   // 지금 프로젝트 탭이 보이도록
   document.querySelector(".tab.on")?.scrollIntoView({ block: "nearest", inline: "center" });
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
+  // 주소의 #위치로 이동: 창 배치와 이미지가 자리 잡은 뒤에도 한 번 더
+  if (location.hash) {
+    const go = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
+    go(); setTimeout(go, 300); addEventListener("load", go, { once: true });
+  }
   mark();
 })();
 
