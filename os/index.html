@@ -207,7 +207,8 @@
 <main class="desk">
   <div class="icons">
     <a class="icon doc" href="#profile" data-open="profile"><i></i><span>프로필</span></a>
-    <a class="icon" href="#projects" data-open="projects"><i></i><span>프로젝트</span></a>
+    <a class="icon" href="#projects" data-open="projects" data-tab="proj"><i></i><span>프로젝트</span></a>
+    <a class="icon" href="#pdf" data-open="projects" data-tab="pdf"><i></i><span>PDF 문서</span></a>
     <a class="icon doc" href="#cv" data-open="cv"><i></i><span>이력.txt</span></a>
     <a class="icon app" href="https://chlgmlwo.github.io/belief/" target="_blank" rel="noopener"><i></i><span>BELIEF 플레이</span></a>
   </div>
@@ -242,6 +243,7 @@
       <div class="xtabs" role="tablist" aria-label="폴더">
         <button type="button" role="tab" id="xt-proj" aria-selected="true" data-tab="proj"><i class="xf" aria-hidden="true"></i>프로젝트 <small>6</small></button>
         <button type="button" role="tab" id="xt-docs" aria-selected="false" data-tab="docs"><i class="xf doc" aria-hidden="true"></i>분석 문서 <small>6</small></button>
+        <button type="button" role="tab" id="xt-pdf" aria-selected="false" data-tab="pdf"><i class="xf doc" aria-hidden="true"></i>PDF 문서 <small>2</small></button>
       </div>
       <div class="xtools"><span id="xcount">개체 6개</span><span class="xview" role="group" aria-label="보기"><button type="button" data-view="icons" aria-pressed="true">큰 아이콘</button><button type="button" data-view="details" aria-pressed="false">자세히</button></span></div>
       <div class="xbody" id="xbody">
@@ -433,24 +435,27 @@
     { h: "https://blog.naver.com/itr1823er/224434705627", n: "『낚시 방법』 UX 분석", img: "blog-analysis.jpg", g: "UX 분석", r: "개인 분석 글", k: "2026.10 블로그", grp: 2, ext: 1 },
     { h: "https://blog.naver.com/itr1823er/224406882229", n: "Cinderia 메타 루프 분석", img: "blog-analysis.jpg", g: "메타 루프 분석", r: "개인 분석 글", k: "2026.09 블로그", grp: 2, ext: 1 },
     { h: "https://blog.naver.com/itr1823er/224391530261", n: "쿠키런: 크럼블 성장 시스템 분석", img: "blog-analysis.jpg", g: "성장 시스템 분석", r: "개인 분석 글", k: "2026.08 블로그", grp: 2, ext: 1 },
-    { h: "https://blog.naver.com/itr1823er/224355592544", n: "창세기전 키우기 게임 흐름 분석", img: "blog-analysis.jpg", g: "게임 흐름 분석", r: "개인 분석 글", k: "2026.07 블로그", grp: 2, ext: 1 }
+    { h: "https://blog.naver.com/itr1823er/224355592544", n: "창세기전 키우기 게임 흐름 분석", img: "blog-analysis.jpg", g: "게임 흐름 분석", r: "개인 분석 글", k: "2026.07 블로그", grp: 2, ext: 1 },
+    { h: "../assets/docs/ghost-detail.pdf", n: "오늘도 유령 소동! 상세 포트폴리오.pdf", img: "pdf-ghost.jpg", g: "드론 탐색 액션", r: "기획 판단, 맵, 플레이 분석과 개선", k: "PDF 21쪽", grp: 3, ext: 1 },
+    { h: "../assets/docs/fairytale-detail.pdf", n: "동화 속 변주곡 상세 포트폴리오.pdf", img: "pdf-fairy.jpg", g: "2D 로그라이트 액션", r: "세계관, 레벨 디자인, PM", k: "PDF 12쪽", grp: 3, ext: 1 }
   ];
-  const GROUPS = ["AI 에이전트 협업 (2026)", "수작업 중심 (2023–2025)", "분석 문서"];
+  const GROUPS = ["AI 에이전트 협업 (2026)", "수작업 중심 (2023–2025)", "분석 문서", "프로젝트 상세 포트폴리오"];
   const GROUP_NOTE = ["Codex, Claude Code와 Unity MCP로 수정 → 실행 → 확인을 반복하며 제작. 기획은 AI와 함께 다듬되, 방향과 최종 판단은 직접", "MCP 이전이라 AI는 아이디어 정리와 코드와 문서 작성을 돕는 정도로 쓰고, 구현과 연결 작업은 직접", ""];
+  GROUP_NOTE.push("프로젝트 페이지 내용을 기획 과정 중심으로 정리한 PDF입니다");
   const xbody = document.getElementById("xbody"), xsearch = document.getElementById("xsearch"), xcount = document.getElementById("xcount");
   let view = mobile() ? "details" : "icons";
-  let tab = location.hash === "#docs" ? "docs" : "proj";
-  const inTab = (p) => (tab === "docs" ? p.grp === 2 : p.grp < 2);
+  let tab = location.hash === "#docs" ? "docs" : location.hash === "#pdf" ? "pdf" : "proj";
+  const inTab = (p) => (tab === "pdf" ? p.grp === 3 : tab === "docs" ? p.grp === 2 : p.grp < 2);
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const renderX = () => {
     const q = xsearch.value.trim().toLowerCase();
     const list = P.filter((p) => inTab(p) && (!q || (p.n + " " + p.g + " " + p.r + " " + p.k).toLowerCase().includes(q)));
     xcount.textContent = q ? `검색 결과 ${list.length}개` : `개체 ${P.filter(inTab).length}개`;
     document.querySelectorAll(".xtabs [role=tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
-    document.getElementById("xwhere").textContent = tab === "docs" ? "분석 문서" : "프로젝트";
-    document.getElementById("xstat").textContent = tab === "docs" ? "산학협력 대상 보고서 1, 블로그 분석 글 5" : "AI 에이전트 협업 3, 수작업 중심 3";
-    document.getElementById("xhint").textContent = tab === "docs" ? "블로그 글은 새 탭에서 열립니다" : "항목을 누르면 프로젝트 뷰어로 열립니다";
-    xsearch.placeholder = tab === "docs" ? "분석 문서 검색" : "프로젝트 검색";
+    document.getElementById("xwhere").textContent = tab === "pdf" ? "PDF 문서" : tab === "docs" ? "분석 문서" : "프로젝트";
+    document.getElementById("xstat").textContent = tab === "pdf" ? "상세 포트폴리오 2" : tab === "docs" ? "산학협력 대상 보고서 1, 블로그 분석 글 5" : "AI 에이전트 협업 3, 수작업 중심 3";
+    document.getElementById("xhint").textContent = tab === "pdf" ? "PDF는 새 탭에서 열립니다" : tab === "docs" ? "블로그 글은 새 탭에서 열립니다" : "항목을 누르면 프로젝트 뷰어로 열립니다";
+    xsearch.placeholder = tab === "pdf" ? "PDF 문서 검색" : tab === "docs" ? "분석 문서 검색" : "프로젝트 검색";
     document.querySelectorAll(".xview button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
     if (!list.length) { xbody.innerHTML = `<p class="empty">‘${esc(xsearch.value.trim())}’와 일치하는 프로젝트가 없습니다.</p>`; fit(); return; }
     xbody.innerHTML = GROUPS.map((g, gi) => {
@@ -466,6 +471,8 @@
   xsearch.addEventListener("input", renderX);
   document.querySelectorAll(".xtabs [role=tab]").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.tab; xsearch.value = ""; renderX(); }));
   renderX();
+  // 바탕화면 아이콘: 프로젝트 창을 해당 탭으로 열기
+  document.querySelectorAll(".icon[data-tab]").forEach((a) => a.addEventListener("click", () => { tab = a.dataset.tab; xsearch.value = ""; renderX(); }));
 
   // 연락처 복사
   document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
